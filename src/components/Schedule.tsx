@@ -98,7 +98,7 @@ export default function Schedule() {
 
         {/* Schedule table */}
         <div className="border border-white/8">
-          <div className="grid grid-cols-4 bg-[#1A1A1A] border-b border-white/8 px-5 py-3">
+          <div className="hidden sm:grid grid-cols-4 bg-[#1A1A1A] border-b border-white/8 px-5 py-3">
             {['Heure', 'Cours', 'Coach', 'Niveau'].map(h => (
               <span key={h} className="font-condensed text-[#D4A017] text-xs uppercase tracking-widest">{h}</span>
             ))}
@@ -106,7 +106,7 @@ export default function Schedule() {
           {schedule[activeDay].map((row, i) => (
             <div
               key={i}
-              className="schedule-row grid grid-cols-4 px-5 py-4 border-b border-white/5 last:border-0 transition-colors duration-150"
+              className="schedule-row grid grid-cols-2 gap-y-1.5 sm:grid-cols-4 px-5 py-4 border-b border-white/5 last:border-0 transition-colors duration-150"
             >
               <span className="flex items-center gap-2 text-white text-sm font-500">
                 <Clock size={12} className="text-[#D4A017]" />
@@ -123,7 +123,7 @@ export default function Schedule() {
           ))}
         </div>
 
-        <p className="text-center text-[#444] text-xs mt-6 tracking-wide">
+        <p className="text-center text-[#888] text-xs mt-6 tracking-wide">
           Planning susceptible de modifications. Consultez l'application pour les dernières mises à jour.
         </p>
       </div>

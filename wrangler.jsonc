@@ -1,0 +1,26 @@
+// Admin /admin/ (rendez-vous) : généré par portfolio-backend/rdv-kit/deploy.py
+{
+  "name": "project-crossfit",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/admin",
+      "/admin/*"
+    ]
+  },
+  "main": "worker/rdv-admin.js",
+  "vars": {
+    "PORTFOLIO_API": "https://itrsqfuqzatqxhlorlzc.supabase.co/functions/v1/portfolio",
+    "PORTFOLIO_TENANT": "box-crossfit",
+    "BRAND": {
+      "name": "The Box CrossFit",
+      "mono": "TB",
+      "dark": "#111111",
+      "accent": "#D4A017",
+      "ivory": "#F7F5F0"
+    }
+  }
+}

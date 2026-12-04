@@ -98,7 +98,7 @@ export default function Pricing() {
                   <span className={`font-condensed font-900 text-5xl leading-none ${plan.highlight ? 'text-black' : 'text-[#D4A017]'}`}>
                     {plan.price}€
                   </span>
-                  <span className={`text-sm mb-1 ${plan.highlight ? 'text-black/60' : 'text-[#555]'}`}>
+                  <span className={`text-sm mb-1 ${plan.highlight ? 'text-black/70' : 'text-[#999]'}`}>
                     {plan.period}
                   </span>
                 </div>

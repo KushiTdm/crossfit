@@ -127,6 +127,8 @@ export default function Hero() {
           <button
             key={i}
             onClick={() => goTo(i)}
+            aria-label={`Diapositive ${i + 1}`}
+            aria-current={i === current ? 'true' : undefined}
             className={`slide-dot ${i === current ? 'active' : ''}`}
           />
         ))}

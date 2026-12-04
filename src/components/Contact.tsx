@@ -1,5 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
+
+import { createRdv, rdvError } from '../rdv';
+
+// Réservation réelle d'un cours d'essai sur la base de démonstration NeuraWeb (gestion : /admin/).
+const rdv = createRdv('box-crossfit');
+const COURSES = [
+  { slug: 'essai-crossfit', name: 'CrossFit' },
+  { slug: 'essai-jiu-jitsu', name: 'Jiu-Jitsu brésilien' },
+  { slug: 'essai-halterophilie', name: 'Haltérophilie' },
+  { slug: 'essai-open-gym', name: 'Open Gym' },
+];
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
 const infos = [
   {
@@ -28,6 +40,18 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '', interest: '' });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [booking, setBooking] = useState({ date: '', time: '' });
+  const [slots, setSlots] = useState<{ time: string; free: boolean }[] | null>(null);
+  const [error, setError] = useState('');
+  const [reference, setReference] = useState('');
+  const course = form.interest || 'essai-crossfit';
+
+  const loadSlots = () => {
+    setSlots(null);
+    setBooking(b => ({ ...b, time: '' }));
+    if (booking.date) rdv.slots(course, booking.date).then(setSlots).catch(() => setSlots([]));
+  };
+  useEffect(loadSlots, [course, booking.date]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
@@ -35,10 +59,19 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!booking.time) return setError('Choisis une date puis un horaire.');
     setLoading(true);
-    await new Promise(r => setTimeout(r, 900));
-    setSent(true);
-    setLoading(false);
+    setError('');
+    try {
+      const r = await rdv.book({ item: course, date: booking.date, time: booking.time, name: form.name, email: form.email, notes: form.message || undefined, locale: 'fr' });
+      setReference(r.reference);
+      setSent(true);
+    } catch (ex) {
+      setError(rdvError(ex, 'fr'));
+      if ((ex as { code?: string }).code === 'slot_slot_taken') loadSlots();
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -67,9 +100,13 @@ export default function Contact() {
                   <p className="font-condensed font-700 text-white text-sm uppercase tracking-widest mb-1">
                     {title}
                   </p>
-                  {lines.map(l => (
-                    <p key={l} className="text-[#888] text-sm">{l}</p>
-                  ))}
+                  {lines.map(l => {
+                    const href = title === 'Téléphone' ? `tel:${l.replace(/[^+\d]/g, '')}`
+                      : title === 'Email' ? `mailto:${l}` : null;
+                    return href
+                      ? <p key={l} className="text-sm"><a href={href} className="text-[#aaa] underline-offset-4 hover:text-[#D4A017] hover:underline inline-block py-2">{l}</a></p>
+                      : <p key={l} className="text-[#888] text-sm">{l}</p>;
+                  })}
                 </div>
               </div>
             ))}
@@ -96,13 +133,13 @@ export default function Contact() {
               <div className="h-full flex flex-col items-center justify-center text-center py-12 gap-6">
                 <CheckCircle size={52} className="text-[#D4A017]" />
                 <div>
-                  <h3 className="font-condensed font-800 text-white text-3xl uppercase mb-3">Message envoyé !</h3>
+                  <h3 className="font-condensed font-800 text-white text-3xl uppercase mb-3">Essai réservé !</h3>
                   <p className="text-[#888] text-sm leading-relaxed">
-                    Merci pour votre intérêt. Notre équipe vous répondra dans les 24h pour organiser votre essai gratuit.
+                    Rendez-vous le {booking.date.split('-').reverse().join('/')} à {booking.time}. Référence {reference}.
                   </p>
                 </div>
-                <button onClick={() => setSent(false)} className="btn-outline text-xs mt-2">
-                  Envoyer un autre message
+                <button onClick={() => { setSent(false); setBooking({ date: '', time: '' }); }} className="btn-outline text-xs mt-2">
+                  Réserver un autre cours
                 </button>
               </div>
             ) : (
@@ -113,11 +150,13 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block font-condensed text-xs uppercase tracking-widest text-[#666] mb-2">
+                      <label htmlFor="contact-name" className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">
                         Nom complet *
                       </label>
                       <input
+                        id="contact-name"
                         name="name"
+                        autoComplete="name"
                         value={form.name}
                         onChange={handleChange}
                         required
@@ -126,12 +165,15 @@ export default function Contact() {
                       />
                     </div>
                     <div>
-                      <label className="block font-condensed text-xs uppercase tracking-widest text-[#666] mb-2">
+                      <label htmlFor="contact-email" className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">
                         Email *
                       </label>
                       <input
+                        id="contact-email"
                         name="email"
                         type="email"
+                        autoComplete="email"
+                        inputMode="email"
                         value={form.email}
                         onChange={handleChange}
                         required
@@ -142,28 +184,41 @@ export default function Contact() {
                   </div>
                   <div>
                     <label htmlFor="interest" className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">
-                      Je suis intéressé(e) par
+                      Cours d’essai *
                     </label>
                     <select
                       id="interest"
                       name="interest"
-                      value={form.interest}
+                      value={course}
                       onChange={handleChange}
                       className="w-full bg-[#111] border border-white/10 text-white text-sm px-4 py-3 focus:outline-none focus:border-[#D4A017] transition-colors duration-200 appearance-none"
                     >
-                      <option value="">Choisir une activité</option>
-                      <option>CrossFit</option>
-                      <option>Brésilien Jiu-Jitsu</option>
-                      <option>Haltérophilie</option>
-                      <option>Open Gym</option>
-                      <option>Plusieurs activités</option>
+                      {COURSES.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block font-condensed text-xs uppercase tracking-widest text-[#666] mb-2">
+                    <label htmlFor="trial-date" className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">Date *</label>
+                    <input id="trial-date" type="date" required min={today()} value={booking.date} onChange={e => setBooking({ date: e.target.value, time: '' })} className="w-full bg-[#111] border border-white/10 text-white text-sm px-4 py-3 focus:outline-none focus:border-[#D4A017] [color-scheme:dark]" />
+                  </div>
+                  {booking.date && (
+                    <div>
+                      <span className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">Horaire *</span>
+                      {slots === null ? <p className="text-sm text-[#888]">Chargement…</p>
+                        : !slots.some(x => x.free) ? <p className="text-sm text-[#888]">Pas de cours disponible ce jour. Essaie une autre date.</p>
+                        : <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                            {slots.filter(x => x.free).map(x => (
+                              <button key={x.time} type="button" aria-pressed={booking.time === x.time} onClick={() => { setBooking(b => ({ ...b, time: x.time })); setError(''); }}
+                                className={`py-3 text-sm border ${booking.time === x.time ? 'bg-[#D4A017] border-[#D4A017] text-black' : 'border-white/10 text-white bg-[#111]'}`}>{x.time}</button>
+                            ))}
+                          </div>}
+                    </div>
+                  )}
+                  <div>
+                    <label htmlFor="contact-message" className="block font-condensed text-xs uppercase tracking-widest text-[#999] mb-2">
                       Message
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={form.message}
                       onChange={handleChange}
@@ -177,13 +232,15 @@ export default function Contact() {
                     disabled={loading}
                     className="btn-gold justify-center mt-2 disabled:opacity-70"
                   >
-                    {loading ? 'Envoi en cours...' : (
+                    {loading ? 'Réservation…' : (
                       <>
-                        Envoyer ma demande
+                        Réserver mon essai
                         <Send size={14} />
                       </>
                     )}
                   </button>
+                  {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+                  <p className="text-xs text-[#888]">Démonstration NeuraWeb : la réservation arrive dans l’application de gestion. N’entre pas de données réelles, tout est effacé sous 1 h.</p>
                 </form>
               </>
             )}

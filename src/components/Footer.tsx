@@ -29,11 +29,12 @@ export default function Footer() {
               Ta salle CrossFit de référence à Paris. Une communauté soudée, des coaches passionnés, des résultats concrets.
             </p>
             <div className="flex gap-3">
-              {[Instagram, Facebook, Youtube].map((Icon, i) => (
+              {([[Instagram, 'Instagram'], [Facebook, 'Facebook'], [Youtube, 'YouTube']] as const).map(([Icon, name], i) => (
                 <a
                   key={i}
                   href="#"
-                  className="w-9 h-9 border border-white/15 flex items-center justify-center text-[#666] hover:border-[#D4A017] hover:text-[#D4A017] transition-all duration-200"
+                  aria-label={name}
+                  className="w-11 h-11 border border-white/15 flex items-center justify-center text-[#666] hover:border-[#D4A017] hover:text-[#D4A017] transition-all duration-200"
                 >
                   <Icon size={15} />
                 </a>
@@ -92,6 +93,12 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-[#444] text-xs">
             © {new Date().getFullYear()} The Box CrossFit — 12 Rue du Sport, 75011 Paris. Tous droits réservés.
+          </p>
+          <p className="text-[#888] text-xs">
+            Site développé par{' '}
+            <a href="https://neuraweb.fr" target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline hover:text-[#D4A017] transition-colors">
+              Neuraweb
+            </a>
           </p>
           <div className="flex gap-6">
             {['Mentions légales', 'Politique de confidentialité', 'CGV'].map(item => (
