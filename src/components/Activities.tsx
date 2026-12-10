@@ -4,7 +4,7 @@ const activities = [
   {
     icon: Zap,
     title: 'CrossFit',
-    img: 'https://images.pexels.com/photos/1552249/pexels-photo-1552249.jpeg?auto=compress&cs=tinysrgb&w=800&q=80',
+    img: '/images/crossfit.webp',
     price: '39€',
     period: '/mois',
     desc: 'Entraînements fonctionnels à haute intensité combinant haltérophilie, gymnastique et cardio. Adapté à tous les niveaux.',
@@ -13,7 +13,7 @@ const activities = [
   {
     icon: Shield,
     title: 'Brésilien Jiu-Jitsu',
-    img: 'https://images.pexels.com/photos/260447/pexels-photo-260447.jpeg?auto=compress&cs=tinysrgb&w=800&q=80',
+    img: '/images/jiu-jitsu.webp',
     price: '39€',
     period: '/mois',
     desc: 'Art martial de sol axé sur les techniques de soumission. Idéal pour la self-défense et le développement mental.',
@@ -22,7 +22,7 @@ const activities = [
   {
     icon: Dumbbell,
     title: 'Open Gym',
-    img: 'https://images.pexels.com/photos/3837781/pexels-photo-3837781.jpeg?auto=compress&cs=tinysrgb&w=800&q=80',
+    img: '/images/open-gym.webp',
     price: '29€',
     period: '/mois',
     desc: 'Accès libre à tous nos équipements premium. Entraîne-toi à ton rythme avec l\'aide de nos coaches disponibles.',
@@ -31,7 +31,7 @@ const activities = [
   {
     icon: Activity,
     title: 'Haltérophilie',
-    img: 'https://images.pexels.com/photos/416717/pexels-photo-416717.jpeg?auto=compress&cs=tinysrgb&w=800&q=80',
+    img: '/images/halterophilie.webp',
     price: '44€',
     period: '/mois',
     desc: 'Maîtrise l\'arraché et l\'épaulé-jeté. Un programme structuré pour développer force, explosivité et technique.',

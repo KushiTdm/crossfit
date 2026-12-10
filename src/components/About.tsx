@@ -18,7 +18,7 @@ export default function About() {
           <div className="grid grid-cols-2 gap-3">
             <div className="img-overlay-card relative h-72 col-span-2">
               <img
-                src="https://images.pexels.com/photos/3253501/pexels-photo-3253501.jpeg?auto=compress&cs=tinysrgb&w=900&q=80"
+                src="/images/box.webp"
                 alt="La Box CrossFit"
                 className="w-full h-full object-cover"
               />
@@ -28,7 +28,7 @@ export default function About() {
             </div>
             <div className="img-overlay-card relative h-48">
               <img
-                src="https://images.pexels.com/photos/3838389/pexels-photo-3838389.jpeg?auto=compress&cs=tinysrgb&w=600&q=80"
+                src="/images/coachs-cours.webp"
                 alt="Les Coachs"
                 className="w-full h-full object-cover"
               />
@@ -38,7 +38,7 @@ export default function About() {
             </div>
             <div className="img-overlay-card relative h-48">
               <img
-                src="https://images.pexels.com/photos/4164512/pexels-photo-4164512.jpeg?auto=compress&cs=tinysrgb&w=600&q=80"
+                src="/images/performance.webp"
                 alt="Performance"
                 className="w-full h-full object-cover"
               />

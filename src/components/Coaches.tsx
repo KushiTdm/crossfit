@@ -4,7 +4,7 @@ const coaches = [
   {
     name: 'Thomas Renard',
     role: 'Head Coach CrossFit',
-    img: 'https://images.pexels.com/photos/1552103/pexels-photo-1552103.jpeg?auto=compress&cs=tinysrgb&w=600&q=80',
+    img: '/images/coach-thomas.webp',
     certif: 'CF Level 3 | 8 ans d\'expérience',
     bio: 'Ancien athlète de haut niveau, Thomas a fondé The Box avec la passion de transmettre son amour du CrossFit.',
     instagram: '#',
@@ -12,7 +12,7 @@ const coaches = [
   {
     name: 'Sarah Morel',
     role: 'Coach CrossFit et Nutrition',
-    img: 'https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600&q=80',
+    img: '/images/coach-sarah.webp',
     certif: 'CF Level 2 | Nutritionniste certifiée',
     bio: 'Spécialiste du mouvement fonctionnel et de la nutrition sportive, Sarah t\'aide à optimiser tes performances.',
     instagram: '#',
