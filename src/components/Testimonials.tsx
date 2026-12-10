@@ -4,21 +4,18 @@ const testimonials = [
   {
     name: 'Julie M.',
     since: 'Membre depuis 2022',
-    avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200&q=80',
     text: 'The Box a complètement transformé ma condition physique. En 6 mois, j\'ai perdu 12 kg et gagné une force que je ne pensais pas possible. Les coaches sont incroyables.',
     stars: 5,
   },
   {
     name: 'Kevin L.',
     since: 'Membre depuis 2021',
-    avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=200&q=80',
     text: 'J\'avais peur de me lancer dans le CrossFit, mais l\'ambiance ici est tellement bienveillante. Thomas m\'a accompagné dès le début et je n\'ai jamais regardé en arrière.',
     stars: 5,
   },
   {
     name: 'Camille R.',
     since: 'Membre depuis 2023',
-    avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=200&q=80',
     text: 'La communauté est ce qui fait vraiment la différence. On se pousse mutuellement, on se soutient. J\'ai trouvé bien plus qu\'une salle de sport, j\'ai trouvé une famille.',
     stars: 5,
   },
@@ -63,11 +60,12 @@ export default function Testimonials() {
               </p>
 
               <div className="flex items-center gap-4">
-                <img
-                  src={t.avatar}
-                  alt={t.name}
-                  className="w-11 h-11 rounded-full object-cover border-2 border-[#D4A017]/40"
-                />
+                <span
+                  aria-hidden="true"
+                  className="w-11 h-11 shrink-0 rounded-full border-2 border-[#D4A017]/40 bg-[#D4A017]/10 flex items-center justify-center font-condensed font-700 text-[#D4A017] text-sm tracking-wide"
+                >
+                  {t.name.split(' ').map((w) => w[0]).join('').replace('.', '')}
+                </span>
                 <div>
                   <p className="font-condensed font-700 text-white text-base uppercase tracking-wide">
                     {t.name}
