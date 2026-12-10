@@ -11,7 +11,7 @@ const coaches = [
   },
   {
     name: 'Sarah Morel',
-    role: 'Coach CrossFit & Nutrition',
+    role: 'Coach CrossFit et Nutrition',
     img: 'https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600&q=80',
     certif: 'CF Level 2 | Nutritionniste certifiée',
     bio: 'Spécialiste du mouvement fonctionnel et de la nutrition sportive, Sarah t\'aide à optimiser tes performances.',

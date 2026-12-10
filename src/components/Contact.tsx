@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
+import { MapPin, Mail, Clock, Send, CheckCircle } from 'lucide-react';
 
 import { createRdv, rdvError } from '../rdv';
 
@@ -18,11 +18,6 @@ const infos = [
     icon: MapPin,
     title: 'Adresse',
     lines: ['12 Rue du Sport', '75011 Paris'],
-  },
-  {
-    icon: Phone,
-    title: 'Téléphone',
-    lines: ['+33 1 23 45 67 89'],
   },
   {
     icon: Mail,

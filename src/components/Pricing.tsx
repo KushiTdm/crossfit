@@ -9,7 +9,7 @@ const plans = [
     features: [
       '4 séances / semaine',
       'Accès Open Gym',
-      'Vestiaires & douches',
+      'Vestiaires et douches',
       'Application de suivi',
     ],
     cta: 'Commencer',
