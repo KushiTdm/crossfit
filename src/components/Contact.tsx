@@ -235,7 +235,7 @@ export default function Contact() {
                     )}
                   </button>
                   {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
-                  <p className="text-xs text-[#888]">Démonstration NeuraWeb : la réservation arrive dans l’application de gestion. N’entre pas de données réelles, tout est effacé sous 1 h.</p>
+                  <p className="text-xs text-[#888]">Tes informations servent uniquement à traiter cette demande et sont effacées automatiquement sous 1 heure.</p>
                 </form>
               </>
             )}
